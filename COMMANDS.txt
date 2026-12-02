@@ -1,0 +1,30 @@
+use company
+
+db.employees.insertMany([
+  { name: 'Kiran', dept: 'IT', designation: 'Developer', salary: 55000,
+    skills: ['Node', 'React'], address: { city: 'Bengaluru', pin: 560064 } },
+  { name: 'Meera', dept: 'HR', designation: 'Manager', salary: 62000,
+    skills: ['Hiring'], address: { city: 'Mysuru', pin: 570001 } },
+  { name: 'Nikhil', dept: 'IT', designation: 'Tester', salary: 42000,
+    skills: ['Selenium', 'Node'], address: { city: 'Bengaluru', pin: 560064 } }
+])
+
+db.employees.find({ 'address.city': 'Bengaluru' })
+db.employees.find({ skills: { $in: ['Node'] } })
+db.employees.find({ skills: { $all: ['Node', 'React'] } })
+db.employees.find({ salary: { $gte: 50000 } }, { name: 1, salary: 1, _id: 0 })
+
+db.employees.updateOne({ name: 'Kiran' }, { $inc: { salary: 5000 } })
+db.employees.updateMany({ dept: 'IT' }, { $mul: { salary: 1.1 } })
+db.employees.updateOne({ name: 'Meera' }, { $rename: { designation: 'role' } })
+db.employees.updateOne({ name: 'Kiran' }, { $push: { skills: 'MongoDB' } })
+db.employees.updateOne({ name: 'Kiran' }, { $addToSet: { skills: 'MongoDB' } })
+db.employees.updateOne({ name: 'Kiran' }, { $pull: { skills: 'React' } })
+
+db.employees.deleteOne({ name: 'Nikhil' })
+db.employees.deleteMany({ salary: { $lt: 30000 } })
+
+db.employees.createIndex({ dept: 1 })
+db.employees.find({ dept: 'IT' }).explain('executionStats')
+db.employees.getIndexes()
+
